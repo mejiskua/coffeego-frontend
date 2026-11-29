@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoffeeGo — Онлайн-замовлення у кав'ярні</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__logo">☕ CoffeeGo</div>
+    <nav class="header__nav">
+      <button id="btn-tab-client" class="nav-btn active">Меню та замовлення</button>
+      <button id="btn-tab-admin" class="nav-btn">Панель адміністратора</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- Стан завантаження та сповіщення -->
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <span>Завантаження даних із сервера...</span>
+    </div>
+    <div id="notification" class="notification hidden"></div>
+
+    <!-- Екран клієнта -->
+    <section id="client-section" class="client-layout">
+      <div class="menu-wrapper">
+        <h2>Наше меню</h2>
+        <div id="menu-grid" class="menu-grid"></div>
+      </div>
+
+      <aside class="cart-box">
+        <h2>🛒 Ваш кошик</h2>
+        <div id="cart-items" class="cart-items">Кошик порожній</div>
+        <div class="cart-total">Разом: <span id="cart-total-price">0</span> грн</div>
+
+        <form id="order-form" class="order-form">
+          <input type="text" id="client-name" placeholder="Ваше ім'я" required>
+          <input type="time" id="pickup-time" value="12:30" required>
+          <button type="submit" class="btn btn-primary">Оформити замовлення</button>
+        </form>
+      </aside>
+    </section>
+
+    <!-- Екран адміністратора -->
+    <section id="admin-section" class="admin-layout hidden">
+      <h2>⚙️ Керування асортиментом (Адміністратор)</h2>
+      <form id="add-product-form" class="admin-form">
+        <input type="text" id="prod-name" placeholder="Назва позиції" required>
+        <input type="text" id="prod-desc" placeholder="Опис (об'єм, склад)">
+        <input type="number" id="prod-price" placeholder="Ціна (грн)" min="1" required>
+        <button type="submit" class="btn btn-primary">Додати позицію</button>
+      </form>
+      <h3>Актуальні позиції в меню</h3>
+      <div id="admin-menu-list" class="admin-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
